@@ -73,9 +73,10 @@ STAMM_BOX = f'''<section class="box stamm">
 <span class="rub" style="background:var(--sun);color:#3a2a08">Jeden Sonntag</span>
 <h2 style="margin-top:8px">Deutschsprachiger Stammtisch in Udon Thani</h2>
 <p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, 15 bis 17 Uhr</p>
-<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, warme Waffeln mit Vanilleeis und Sahne, kein Programm. Jeder ist willkommen.</p>
+<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, Smoothies, warme Waffeln mit Vanilleeis und Sahne. Günstig, gut und lecker. Jeder bestellt, was er mag, kein Programm. Jeder ist willkommen.</p>
 <a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
 <a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
+<a class="btn hell" href="https://100blend.com/">Was es dort gibt (Karte)</a>
 <a class="btn hell" href="WURZELstammtisch/">Mehr dazu</a>
 </section>'''
 
