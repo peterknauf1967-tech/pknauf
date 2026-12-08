@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""pknauf.com bauen: python3 _bauen.py
+Beiträge liegen als Markdown in _beitraege/JJJJ-MM-TT-kurzname.md (Kopf: titel, rubrik, datum, teaser, dann ---).
+Erzeugt index.html, blog/, stammtisch/, feed.xml, sitemap.xml. Nur was in _beitraege/ liegt, wird veröffentlicht.
+ACHTUNG: Das Repo ist öffentlich. Entwürfe NICHT hier ablegen."""
+import os, re, html, glob, datetime, markdown
+from email.utils import format_datetime
+
+BASIS = 'https://pknauf.com'
+HIER = os.path.dirname(os.path.abspath(__file__))
+os.chdir(HIER)
+CSS = open('_vorlage/stil.css', encoding='utf-8').read()
+MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+WA = 'https://wa.me/66962961811'
+MAPS = 'https://www.google.com/maps/search/?api=1&query=17.421264,102.819447'
+STAMM_ERSTER = datetime.date(2026, 12, 20)
+
+def datum_de(d): return f'{d.day}. {MONATE[d.month-1]} {d.year}'
+
+def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
+    w = '../' * tiefe
+    return f'''<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html.escape(titel)}</title>
+<meta name="description" content="{html.escape(beschreibung)}">
+<link rel="canonical" href="{BASIS}{pfad}">
+<meta property="og:title" content="{html.escape(titel)}"><meta property="og:description" content="{html.escape(beschreibung)}">
+<meta property="og:type" content="article"><meta property="og:url" content="{BASIS}{pfad}"><meta property="og:image" content="{BASIS}/peter.jpg">
+<link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="{BASIS}/feed.xml">
+<link rel="icon" href="{w}peter.jpg">
+<style>{CSS}</style>{extra_kopf}
+</head><body><div class="wrap">
+<div class="nav"><a class="name" href="{w or './'}">Peter in Udon</a>
+<nav><a href="{w}blog/">Blog</a><a href="{w}stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a></nav></div>
+{inhalt}
+<footer>© 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong<br>
+<a href="https://luxfox.net/impressum.html">Impressum</a> · <a href="https://luxfox.net/datenschutz.html">Datenschutz</a> · <a href="{w}feed.xml">RSS</a><br>
+Einige Links zu den Apps führen zu Partnern. Bucht jemand darüber, erhält Luxfox eine kleine Provision. Der Preis bleibt gleich.</footer>
+</div></body></html>'''
+
+def lade():
+    posts = []
+    for f in sorted(glob.glob('_beitraege/*.md'), reverse=True):
+        roh = open(f, encoding='utf-8').read()
+        kopf, text = roh.split('\n---\n', 1)
+        m = dict(z.split(':', 1) for z in kopf.strip().split('\n'))
+        m = {k.strip(): v.strip() for k, v in m.items()}
+        m['slug'] = re.sub(r'^\d{4}-\d{2}-\d{2}-', '', os.path.basename(f)[:-3])
+        m['d'] = datetime.date.fromisoformat(m['datum'])
+        m['html'] = markdown.markdown(text, extensions=['extra'])
+        posts.append(m)
+    posts.sort(key=lambda p: p['d'], reverse=True)
+    return posts
+
+def eintrag(p, w=''):
+    return (f'<a class="eintrag" href="{w}blog/{p["slug"]}/"><span class="rub">{html.escape(p["rubrik"])}</span>'
+            f'<h3>{html.escape(p["titel"])}</h3><p>{html.escape(p["teaser"])}</p><span class="datum">{datum_de(p["d"])}</span></a>')
+
+def naechster_stammtisch():
+    # wird im Browser berechnet, damit die Seite nicht jede Woche neu gebaut werden muss
+    return f'''<script>
+(function(){{var e=document.getElementById('stammDatum');if(!e)return;
+var jetzt=new Date(new Date().toLocaleString('en-US',{{timeZone:'Asia/Bangkok'}}));
+var erster=new Date({STAMM_ERSTER.year},{STAMM_ERSTER.month-1},{STAMM_ERSTER.day},17,0);
+var d=new Date(jetzt);d.setHours(17,0,0,0);
+while(d.getDay()!==0||d<jetzt)d.setDate(d.getDate()+1);
+if(d<erster)d=erster;
+var m={MONATE};e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', 15 bis 17 Uhr';}})();
+</script>'''
+
+STAMM_BOX = f'''<section class="box stamm">
+<span class="rub" style="background:var(--sun);color:#3a2a08">Jeden Sonntag</span>
+<h2 style="margin-top:8px">Deutschsprachiger Stammtisch in Udon Thani</h2>
+<p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, 15 bis 17 Uhr</p>
+<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, warme Waffeln mit Vanilleeis und Sahne, kein Programm. Jeder ist willkommen.</p>
+<a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
+<a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
+<a class="btn hell" href="WURZELstammtisch/">Mehr dazu</a>
+</section>'''
+
+WETTER = '''<section class="box"><h2>Udon Thani heute</h2>
+<div class="wetter" id="wetter"><span>Wetter wird geladen …</span></div>
+<script>
+(function(){var w=document.getElementById('wetter');
+var T={0:'☀️ Klar',1:'🌤️ Meist sonnig',2:'⛅ Wolkig',3:'☁️ Bedeckt',45:'🌫️ Nebel',48:'🌫️ Nebel',51:'🌦️ Niesel',53:'🌦️ Niesel',55:'🌦️ Niesel',61:'🌧️ Regen',63:'🌧️ Regen',65:'🌧️ Starker Regen',80:'🌦️ Schauer',81:'🌧️ Schauer',82:'⛈️ Starke Schauer',95:'⛈️ Gewitter',96:'⛈️ Gewitter',99:'⛈️ Gewitter'};
+function luft(p){return p<=15?'gut':p<=37?'mäßig':p<=75?'schlecht, Maske':'sehr schlecht, drinnen bleiben'}
+Promise.all([
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=17.41&longitude=102.79&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=1').then(function(r){return r.json()}),
+ fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=17.41&longitude=102.79&current=pm2_5&timezone=Asia%2FBangkok').then(function(r){return r.json()}).catch(function(){return null})
+]).then(function(a){var f=a[0],q=a[1],c=f.current,d=f.daily,h='';
+ h+='<span>'+(T[c.weather_code]||'🌡️')+'<small>jetzt '+Math.round(c.temperature_2m)+' °C</small></span>';
+ h+='<span>'+Math.round(d.temperature_2m_min[0])+' bis '+Math.round(d.temperature_2m_max[0])+' °C<small>heute</small></span>';
+ h+='<span>'+d.precipitation_probability_max[0]+' %<small>Regenrisiko</small></span>';
+ if(q&&q.current){var p=Math.round(q.current.pm2_5);h+='<span>Feinstaub '+p+'<small>Luft: '+luft(p)+'</small></span>';}
+ w.innerHTML=h;}).catch(function(){w.innerHTML='<span>Wetter gerade nicht erreichbar.</span>';});})();
+</script>
+<p class="datum" style="margin-top:8px">Quelle: Open-Meteo, Feinstaub PM2,5 in µg/m³.</p></section>'''
+
+WOCHE = '''<section class="box"><h2>Worüber ich schreibe</h2>
+<div class="woche">
+<b>Montag</b><span>Neustart: wie ich fast 40 Läden aufgebaut und alles verloren habe</span>
+<b>Dienstag</b><span>Was kostet das? Preise aus dem Alltag in Udon</span>
+<b>Mittwoch</b><span>Mit halbem Herzen: krank auswandern, geht das?</span>
+<b>Donnerstag</b><span>Selbst gebaut: Apps, die ich als Rentner mit KI programmiere</span>
+<b>Freitag</b><span>Behörden-Freitag: Visum, Bank, Führerschein</span>
+<b>Samstag</b><span>Udon entdecken: Märkte, Natur, Ausflüge</span>
+<b>Sonntag</b><span>Stammtisch</span>
+</div></section>'''
+
+def baue():
+    posts = lade()
+    # Startseite
+    neueste = ''.join(eintrag(p) for p in posts[:5]) or '<p class="datum">Die ersten Beiträge kommen in Kürze.</p>'
+    start = f'''<section class="hero"><img src="peter.jpg" alt="Peter Knauf">
+<h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
+<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></section>
+{STAMM_BOX.replace('WURZEL','')}
+{WETTER}
+<section class="box liste"><h2>Neu im Blog</h2>{neueste}<a class="btn hell" href="blog/">Alle Beiträge</a></section>
+{WOCHE}
+<div class="grid2">
+<section class="box"><h2>📱 Meine Apps</h2><p>Über 25 kostenlose Helfer für Deutschsprachige in Thailand: Euro-Baht-Rechner mit Preis-Kamera, Visum-Tracker, Notfallkarte auf Thai und mehr.</p><a class="btn" href="https://luxfox.net/apps/">Apps öffnen</a></section>
+<section class="box"><h2>🦊 Luxfox Limited</h2><p>Meine Firma in Hongkong. Sie arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
+</div>
+<section class="box" style="text-align:center"><h2>Direkter Draht</h2><p>Hier antwortet kein Callcenter, sondern ich.</p>
+<a class="btn wa" href="{WA}">WhatsApp</a><a class="btn hell" href="mailto:peter@luxfox.net">peter@luxfox.net</a></section>
+{naechster_stammtisch()}'''
+    open('index.html', 'w', encoding='utf-8').write(seite(
+        'Peter in Udon · Peter Knauf: krank, pleite gewesen, trotzdem ausgewandert',
+        'Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.',
+        '/', start))
+    # Blog-Übersicht
+    os.makedirs('blog', exist_ok=True)
+    alle = ''.join(eintrag(p, '../') for p in posts)
+    open('blog/index.html', 'w', encoding='utf-8').write(seite(
+        'Blog · Peter in Udon', 'Alle Beiträge von Peter Knauf über das Leben als deutscher Rentner in Udon Thani.',
+        '/blog/', f'<section class="box liste" style="margin-top:26px"><h1 style="font-size:1.6rem;margin-bottom:6px">Blog</h1>{alle}</section>', 1))
+    # Beiträge
+    for p in posts:
+        os.makedirs(f'blog/{p["slug"]}', exist_ok=True)
+        inhalt = f'''<article class="box" style="margin-top:26px"><span class="rub">{html.escape(p["rubrik"])}</span>
+<h1>{html.escape(p["titel"])}</h1><p class="datum">{datum_de(p["d"])} · Peter Knauf, Udon Thani</p>
+{p["html"]}</article>
+{STAMM_BOX.replace('WURZEL','../../') if p["rubrik"] != 'Stammtisch' else ''}
+<p style="text-align:center"><a class="btn hell" href="../">Alle Beiträge</a></p>{naechster_stammtisch()}'''
+        open(f'blog/{p["slug"]}/index.html', 'w', encoding='utf-8').write(
+            seite(p['titel'] + ' · Peter in Udon', p['teaser'], f'/blog/{p["slug"]}/', inhalt, 2))
+    # Stammtisch-Seite
+    os.makedirs('stammtisch', exist_ok=True)
+    st = next((p for p in posts if p['rubrik'] == 'Stammtisch'), None)
+    jsonld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Deutschsprachiger Stammtisch Udon Thani","startDate":"2026-12-20T15:00:00+07:00","endDate":"2026-12-20T17:00:00+07:00","eventSchedule":{"@type":"Schedule","byDay":"https://schema.org/Sunday","startTime":"15:00","endTime":"17:00","repeatFrequency":"P1W","scheduleTimezone":"Asia/Bangkok"},"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","inLanguage":"de","isAccessibleForFree":true,"location":{"@type":"Place","name":"Smoothie Lab, Ban Sam Phrao","address":{"@type":"PostalAddress","addressLocality":"Udon Thani","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":17.421264,"longitude":102.819447}},"organizer":{"@type":"Person","name":"Peter Knauf","url":"https://pknauf.com"}}</script>'''
+    inhalt = f'''{STAMM_BOX.replace('WURZEL','../').replace('<a class="btn hell" href="../stammtisch/">Mehr dazu</a>','')}
+<article class="box">{st["html"] if st else ""}</article>{naechster_stammtisch()}'''
+    open('stammtisch/index.html', 'w', encoding='utf-8').write(seite(
+        'Deutschsprachiger Stammtisch Udon Thani · jeden Sonntag 15 Uhr',
+        'Stammtisch für Deutschsprachige in Udon Thani: jeden Sonntag von 15 bis 17 Uhr im Smoothie Lab in Ban Sam Phrao. Kaffee, Waffeln, kein Programm.',
+        '/stammtisch/', inhalt, 1, jsonld))
+    # RSS (für Make: neue Einträge automatisch in die Kanäle)
+    items = ''
+    for p in posts[:20]:
+        dt = datetime.datetime.combine(p['d'], datetime.time(7, 30), datetime.timezone(datetime.timedelta(hours=7)))
+        u = f'{BASIS}/blog/{p["slug"]}/'
+        items += (f'<item><title>{html.escape(p["titel"])}</title><link>{u}</link><guid isPermaLink="true">{u}</guid>'
+                  f'<pubDate>{format_datetime(dt)}</pubDate><category>{html.escape(p["rubrik"])}</category>'
+                  f'<description>{html.escape(p["teaser"])}</description></item>\n')
+    open('feed.xml', 'w', encoding='utf-8').write(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Peter in Udon</title><link>{BASIS}/</link>'
+        f'<description>Peter Knauf über das Leben als deutscher Rentner in Udon Thani</description><language>de</language>\n{items}</channel></rss>\n')
+    urls = ['/', '/blog/', '/stammtisch/'] + [f'/blog/{p["slug"]}/' for p in posts]
+    open('sitemap.xml', 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'<url><loc>{BASIS}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASIS}/sitemap.xml\n')
+    print(len(posts), 'Beiträge gebaut')
+
+if __name__ == '__main__':
+    baue()

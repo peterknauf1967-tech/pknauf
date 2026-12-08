@@ -1,95 +1,110 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peter Knauf · Gründer von Luxfox Limited — Expat-Apps für Deutsche in Thailand</title>
-<meta name="description" content="Peter Knauf — Deutscher in Udon Thani, Thailand. Gründer von Luxfox Limited (Hongkong): Wellness-Produkte und kostenlose Apps für Deutschsprachige in Thailand.">
-<style>
-:root{--ink:#20242a;--muted:#5c6570;--sand:#faf6f0;--card:#ffffff;--sea:#0e7c86;--sun:#e8a24a;--line:#e9e2d6}
+<html lang="de"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter in Udon · Peter Knauf: krank, pleite gewesen, trotzdem ausgewandert</title>
+<meta name="description" content="Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.">
+<link rel="canonical" href="https://pknauf.com/">
+<meta property="og:title" content="Peter in Udon · Peter Knauf: krank, pleite gewesen, trotzdem ausgewandert"><meta property="og:description" content="Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://pknauf.com/"><meta property="og:image" content="https://pknauf.com/peter.jpg">
+<link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="https://pknauf.com/feed.xml">
+<link rel="icon" href="peter.jpg">
+<style>:root{--ink:#20242a;--muted:#5c6570;--sand:#faf6f0;--card:#fff;--sea:#0e7c86;--sea2:#0a5f67;--sun:#e8a24a;--line:#e9e2d6;--rot:#c0392b}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--ink);line-height:1.65}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
-/* Hero */
-.hero{padding:64px 0 44px;text-align:center}
-.hero img{width:168px;height:168px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 36px rgba(32,36,42,.16)}
-.hero h1{font-size:2.1rem;margin-top:18px;letter-spacing:-.02em}
-.hero .tag{color:var(--sea);font-weight:600;margin-top:6px}
-.hero .claim{max-width:560px;margin:14px auto 0;color:var(--muted);font-size:1.06rem}
-.hello{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.85rem;color:var(--muted);margin-bottom:16px}
-/* Cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:left;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s;display:block}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(32,36,42,.10)}
-.card .em{font-size:1.9rem}
-.card h3{margin:10px 0 4px;font-size:1.06rem}
-.card p{color:var(--muted);font-size:.9rem}
-.card .go{display:inline-block;margin-top:12px;color:var(--sea);font-weight:600;font-size:.9rem}
-@media(max-width:700px){.cards{grid-template-columns:1fr}.hero{padding-top:44px}}
-/* Story */
-.story{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin:26px 0}
-.story h2{font-size:1.2rem;margin-bottom:10px;color:var(--sea)}
-.story p{color:var(--muted)}
-.story p+p{margin-top:10px}
-/* Contact */
-.contact{text-align:center;padding:26px 0 10px}
-.contact h2{font-size:1.2rem;margin-bottom:14px}
-.btn{display:inline-block;margin:6px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.95rem}
-.btn-mail{background:var(--ink);color:#fff}
-.btn-wa{background:#25d366;color:#fff}
-footer{text-align:center;padding:34px 0 26px;color:#9aa1a9;font-size:.8rem}
-footer a{color:#9aa1a9}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;font-size:1.05rem}
+a{color:var(--sea)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+.nav .name{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.nav nav a{text-decoration:none;font-weight:600;margin-left:14px;font-size:.95rem}
+.hero{padding:40px 0 26px;text-align:center}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 36px rgba(32,36,42,.16)}
+.hero h1{font-size:2rem;margin-top:16px;letter-spacing:-.02em;line-height:1.25}
+.hero .claim{max-width:580px;margin:12px auto 0;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:20px 0}
+.box h2{font-size:1.25rem;color:var(--sea2);margin-bottom:8px;line-height:1.3}
+.box p+p{margin-top:10px}
+.stamm{border:2px solid var(--sun);background:#fffaf0}
+.stamm .wann{font-size:1.2rem;font-weight:800;margin:6px 0}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.98rem;background:var(--sea);color:#fff}
+.btn.wa{background:#1fa855}.btn.hell{background:#fff;color:var(--sea2);border:2px solid var(--sea)}
+.wetter{display:flex;gap:10px 22px;flex-wrap:wrap;font-weight:700}
+.wetter small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.liste a.eintrag{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-top:1px solid var(--line)}
+.liste a.eintrag:first-child{border-top:0}
+.rub{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--sea);border-radius:999px;padding:2px 10px}
+.eintrag h3{font-size:1.12rem;margin:6px 0 2px;line-height:1.35}
+.eintrag p,.datum{color:var(--muted);font-size:.92rem}
+.woche{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.97rem}
+.woche b{color:var(--sea2)}
+article h1{font-size:1.75rem;line-height:1.3;margin:10px 0 6px}
+article h2{font-size:1.2rem;margin:22px 0 6px;color:var(--sea2)}
+article p{margin:12px 0}
+article ul,article ol{margin:12px 0 12px 22px}
+article img{max-width:100%;border-radius:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.6rem}.nav nav a{margin:0 12px 0 0}}
+footer{text-align:center;padding:30px 0 26px;color:#8a9199;font-size:.8rem}
+footer a{color:#8a9199}
 </style>
-</head>
-<body>
-<div class="wrap">
-
-  <section class="hero">
-    <img src="peter.jpg" alt="Peter Knauf">
-    <h1>Peter Knauf</h1>
-    <div class="tag">Lebt in Udon Thani (Isan) · Gründer von Luxfox Limited (Hongkong)</div>
-    <p class="claim">Gelernter Betriebsschlosser, Kaufmann — und Wahl-Thailänder. Ich baue Produkte und Werkzeuge, die das Leben leichter machen: für Deutschsprachige in Thailand und darüber hinaus.</p>
-  </section>
-
-  <section class="cards">
-    <a class="card" href="https://luxfox.net/apps/">
-      <div class="em">📱</div>
-      <h3>Expat-Apps</h3>
-      <p>Über 25 kostenlose Web-Tools für das Leben in Thailand: Währungsrechner, Visum-Tracker, deutsche Adressen in Udon Thani &amp; Pattaya, Notfallkarte u.v.m.</p>
-      <span class="go">Apps öffnen →</span>
-    </a>
-    <a class="card" href="https://luxfox.net">
-      <div class="em">🦊</div>
-      <h3>Luxfox Limited</h3>
-      <p>Meine Firma in Hongkong: Wellness-Produkte (Nahinfrarot-Licht), Franchise-Systeme und digitale Services.</p>
-      <span class="go">luxfox.net →</span>
-    </a>
-  </section>
-
-  <section class="story">
-    <h2>Wer hier schreibt</h2>
-    <p>In Deutschland habe ich eine Handelskette von null auf 40 Filialen aufgebaut — als Schlosser gestartet, als Kaufmann gewachsen. Heute lebe ich als Rentner in Udon Thani. Meine Firma Luxfox Limited sitzt in Hongkong und arbeitet international.</p>
-    <p>Was mich antreibt: Dinge, die wirklich helfen. Wellness-Produkte, die ich selbst nutze. Und kostenlose Apps, die Deutschsprachigen in Thailand Behördengänge, Geldfragen und den Alltag erleichtern — finanziert über Partner-Empfehlungen, nicht über deine Daten. Wenn du über einen Partner-Link buchst, erhält Luxfox eine kleine Provision; für dich ändert sich der Preis nicht.</p>
-    <p>Kein Callcenter, keine Warteschleife: Hier antwortet der Gründer persönlich.</p>
-  </section>
-
-  <section class="story">
-    <h2>Neu in Udon? Lass uns quatschen.</h2>
-    <p>Ich suche Kontakt zu Deutschsprachigen in Udon Thani und im Isan — zum Erfahrungsaustausch über Visum, Ärzte, Behörden und den Alltag, oder einfach auf einen Kaffee und eine Waffel. Schreib mir kurz per WhatsApp, dann verabreden wir uns.</p>
-    <p>Und wenn dir eine Info in den Apps fehlt oder ein Ort in Udon nicht mehr stimmt: Sag Bescheid, ich trage es ein.</p>
-  </section>
-
-  <section class="contact">
-    <h2>Direkter Draht</h2>
-    <a class="btn btn-mail" href="mailto:peter@luxfox.net">✉ peter@luxfox.net</a>
-    <a class="btn btn-wa" href="https://wa.me/66962961811">💬 WhatsApp</a>
-  </section>
-
-  <footer>
-    © 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong<br>
-    <a href="https://luxfox.net/impressum.html">Impressum</a> · <a href="https://luxfox.net/datenschutz.html">Datenschutz</a>
-  </footer>
-
+</head><body><div class="wrap">
+<div class="nav"><a class="name" href="./">Peter in Udon</a>
+<nav><a href="blog/">Blog</a><a href="stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a></nav></div>
+<section class="hero"><img src="peter.jpg" alt="Peter Knauf">
+<h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
+<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></section>
+<section class="box stamm">
+<span class="rub" style="background:var(--sun);color:#3a2a08">Jeden Sonntag</span>
+<h2 style="margin-top:8px">Deutschsprachiger Stammtisch in Udon Thani</h2>
+<p class="wann" id="stammDatum">Sonntag, 20. Dezember 2026, 15 bis 17 Uhr</p>
+<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, warme Waffeln mit Vanilleeis und Sahne, kein Programm. Jeder ist willkommen.</p>
+<a class="btn wa" href="https://wa.me/66962961811?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
+<a class="btn hell" href="https://www.google.com/maps/search/?api=1&query=17.421264,102.819447">Weg in Google Maps</a>
+<a class="btn hell" href="stammtisch/">Mehr dazu</a>
+</section>
+<section class="box"><h2>Udon Thani heute</h2>
+<div class="wetter" id="wetter"><span>Wetter wird geladen …</span></div>
+<script>
+(function(){var w=document.getElementById('wetter');
+var T={0:'☀️ Klar',1:'🌤️ Meist sonnig',2:'⛅ Wolkig',3:'☁️ Bedeckt',45:'🌫️ Nebel',48:'🌫️ Nebel',51:'🌦️ Niesel',53:'🌦️ Niesel',55:'🌦️ Niesel',61:'🌧️ Regen',63:'🌧️ Regen',65:'🌧️ Starker Regen',80:'🌦️ Schauer',81:'🌧️ Schauer',82:'⛈️ Starke Schauer',95:'⛈️ Gewitter',96:'⛈️ Gewitter',99:'⛈️ Gewitter'};
+function luft(p){return p<=15?'gut':p<=37?'mäßig':p<=75?'schlecht, Maske':'sehr schlecht, drinnen bleiben'}
+Promise.all([
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=17.41&longitude=102.79&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=1').then(function(r){return r.json()}),
+ fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=17.41&longitude=102.79&current=pm2_5&timezone=Asia%2FBangkok').then(function(r){return r.json()}).catch(function(){return null})
+]).then(function(a){var f=a[0],q=a[1],c=f.current,d=f.daily,h='';
+ h+='<span>'+(T[c.weather_code]||'🌡️')+'<small>jetzt '+Math.round(c.temperature_2m)+' °C</small></span>';
+ h+='<span>'+Math.round(d.temperature_2m_min[0])+' bis '+Math.round(d.temperature_2m_max[0])+' °C<small>heute</small></span>';
+ h+='<span>'+d.precipitation_probability_max[0]+' %<small>Regenrisiko</small></span>';
+ if(q&&q.current){var p=Math.round(q.current.pm2_5);h+='<span>Feinstaub '+p+'<small>Luft: '+luft(p)+'</small></span>';}
+ w.innerHTML=h;}).catch(function(){w.innerHTML='<span>Wetter gerade nicht erreichbar.</span>';});})();
+</script>
+<p class="datum" style="margin-top:8px">Quelle: Open-Meteo, Feinstaub PM2,5 in µg/m³.</p></section>
+<section class="box liste"><h2>Neu im Blog</h2><a class="eintrag" href="blog/stammtisch-udon/"><span class="rub">Stammtisch</span><h3>Deutschsprachiger Stammtisch in Udon Thani: jeden Sonntag um 15 Uhr</h3><p>Ich suche in Udon Leute zum Reden. Also lade ich ein: sonntags, Kaffee, warme Waffeln, kein Programm.</p><span class="datum">9. Dezember 2026</span></a><a class="btn hell" href="blog/">Alle Beiträge</a></section>
+<section class="box"><h2>Worüber ich schreibe</h2>
+<div class="woche">
+<b>Montag</b><span>Neustart: wie ich fast 40 Läden aufgebaut und alles verloren habe</span>
+<b>Dienstag</b><span>Was kostet das? Preise aus dem Alltag in Udon</span>
+<b>Mittwoch</b><span>Mit halbem Herzen: krank auswandern, geht das?</span>
+<b>Donnerstag</b><span>Selbst gebaut: Apps, die ich als Rentner mit KI programmiere</span>
+<b>Freitag</b><span>Behörden-Freitag: Visum, Bank, Führerschein</span>
+<b>Samstag</b><span>Udon entdecken: Märkte, Natur, Ausflüge</span>
+<b>Sonntag</b><span>Stammtisch</span>
+</div></section>
+<div class="grid2">
+<section class="box"><h2>📱 Meine Apps</h2><p>Über 25 kostenlose Helfer für Deutschsprachige in Thailand: Euro-Baht-Rechner mit Preis-Kamera, Visum-Tracker, Notfallkarte auf Thai und mehr.</p><a class="btn" href="https://luxfox.net/apps/">Apps öffnen</a></section>
+<section class="box"><h2>🦊 Luxfox Limited</h2><p>Meine Firma in Hongkong. Sie arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
 </div>
-</body>
-</html>
+<section class="box" style="text-align:center"><h2>Direkter Draht</h2><p>Hier antwortet kein Callcenter, sondern ich.</p>
+<a class="btn wa" href="https://wa.me/66962961811">WhatsApp</a><a class="btn hell" href="mailto:peter@luxfox.net">peter@luxfox.net</a></section>
+<script>
+(function(){var e=document.getElementById('stammDatum');if(!e)return;
+var jetzt=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Bangkok'}));
+var erster=new Date(2026,11,20,17,0);
+var d=new Date(jetzt);d.setHours(17,0,0,0);
+while(d.getDay()!==0||d<jetzt)d.setDate(d.getDate()+1);
+if(d<erster)d=erster;
+var m=['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', 15 bis 17 Uhr';})();
+</script>
+<footer>© 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong<br>
+<a href="https://luxfox.net/impressum.html">Impressum</a> · <a href="https://luxfox.net/datenschutz.html">Datenschutz</a> · <a href="feed.xml">RSS</a><br>
+Einige Links zu den Apps führen zu Partnern. Bucht jemand darüber, erhält Luxfox eine kleine Provision. Der Preis bleibt gleich.</footer>
+</div></body></html>
