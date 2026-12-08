@@ -66,13 +66,13 @@ var erster=new Date({STAMM_ERSTER.year},{STAMM_ERSTER.month-1},{STAMM_ERSTER.day
 var d=new Date(jetzt);d.setHours(17,0,0,0);
 while(d.getDay()!==0||d<jetzt)d.setDate(d.getDate()+1);
 if(d<erster)d=erster;
-var m={MONATE};e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', 15 bis 17 Uhr';}})();
+var m={MONATE};e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', ab 15 Uhr';}})();
 </script>'''
 
 STAMM_BOX = f'''<section class="box stamm">
 <span class="rub" style="background:var(--sun);color:#3a2a08">Jeden Sonntag</span>
 <h2 style="margin-top:8px">Deutschsprachiger Stammtisch in Udon Thani</h2>
-<p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, 15 bis 17 Uhr</p>
+<p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, ab 15 Uhr</p>
 <p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, Smoothies, warme Waffeln mit Vanilleeis und Sahne. Günstig, gut und lecker. Jeder bestellt, was er mag, kein Programm. Jeder ist willkommen.</p>
 <a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
 <a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
@@ -150,12 +150,12 @@ def baue():
     # Stammtisch-Seite
     os.makedirs('stammtisch', exist_ok=True)
     st = next((p for p in posts if p['rubrik'] == 'Stammtisch'), None)
-    jsonld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Deutschsprachiger Stammtisch Udon Thani","startDate":"2026-12-20T15:00:00+07:00","endDate":"2026-12-20T17:00:00+07:00","eventSchedule":{"@type":"Schedule","byDay":"https://schema.org/Sunday","startTime":"15:00","endTime":"17:00","repeatFrequency":"P1W","scheduleTimezone":"Asia/Bangkok"},"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","inLanguage":"de","isAccessibleForFree":true,"location":{"@type":"Place","name":"Smoothie Lab, Ban Sam Phrao","address":{"@type":"PostalAddress","addressLocality":"Udon Thani","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":17.421264,"longitude":102.819447}},"organizer":{"@type":"Person","name":"Peter Knauf","url":"https://pknauf.com"}}</script>'''
+    jsonld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Deutschsprachiger Stammtisch Udon Thani","startDate":"2026-12-20T15:00:00+07:00","eventSchedule":{"@type":"Schedule","byDay":"https://schema.org/Sunday","startTime":"15:00","repeatFrequency":"P1W","scheduleTimezone":"Asia/Bangkok"},"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","inLanguage":"de","isAccessibleForFree":true,"location":{"@type":"Place","name":"Smoothie Lab, Ban Sam Phrao","address":{"@type":"PostalAddress","addressLocality":"Udon Thani","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":17.421264,"longitude":102.819447}},"organizer":{"@type":"Person","name":"Peter Knauf","url":"https://pknauf.com"}}</script>'''
     inhalt = f'''{STAMM_BOX.replace('WURZEL','../').replace('<a class="btn hell" href="../stammtisch/">Mehr dazu</a>','')}
 <article class="box">{st["html"] if st else ""}</article>{naechster_stammtisch()}'''
     open('stammtisch/index.html', 'w', encoding='utf-8').write(seite(
         'Deutschsprachiger Stammtisch Udon Thani · jeden Sonntag 15 Uhr',
-        'Stammtisch für Deutschsprachige in Udon Thani: jeden Sonntag von 15 bis 17 Uhr im Smoothie Lab in Ban Sam Phrao. Kaffee, Waffeln, kein Programm.',
+        'Stammtisch für Deutschsprachige in Udon Thani: jeden Sonntag ab 15 Uhr im Smoothie Lab in Ban Sam Phrao. Kaffee, Waffeln, kein Programm.',
         '/stammtisch/', inhalt, 1, jsonld))
     # RSS (für Make: neue Einträge automatisch in die Kanäle)
     items = ''

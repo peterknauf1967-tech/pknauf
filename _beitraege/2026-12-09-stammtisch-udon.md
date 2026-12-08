@@ -15,7 +15,7 @@ In **Lexys Smoothie Lab**, dem Laden meiner Freundin, in Ban Sam Phrao. Es gibt 
 
 ## Wann
 
-**Zum ersten Mal am Sonntag, 20. Dezember 2026, von 15 bis 17 Uhr.** Danach jeden Sonntag zur selben Zeit.
+**Zum ersten Mal am Sonntag, 20. Dezember 2026, ab 15 Uhr.** Danach jeden Sonntag zur selben Zeit.
 
 ## Was dich erwartet
 
