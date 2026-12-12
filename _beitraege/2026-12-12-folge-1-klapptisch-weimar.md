@@ -7,6 +7,8 @@ teaser: 50.000 Mark an einem Tag, an einem Klapptisch in Weimar. Später 40 eige
 <source src="/videos/folge-1-klapptisch-weimar.mp4?v=2" type="video/mp4">
 </video>
 
+<p style="text-align:center"><a href="https://youtu.be/wuk7Feevt50">Auch auf YouTube ansehen</a></p>
+
 Ein Klapptisch. Ein Meter mal ein Meter. Darauf Musikkassetten und billige LCD-Uhren. Am Abend hatte ich **50.000 Mark** eingenommen. An einem einzigen Tag. In Weimar.
 
 Ein paar Jahre später hatte ich 40 eigene Läden. Und dann haben vier Wochen ohne Führerschein alles kaputt gemacht.
