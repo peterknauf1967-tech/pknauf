@@ -4,7 +4,7 @@ datum: 2026-12-12
 teaser: 50.000 Mark an einem Tag, an einem Klapptisch in Weimar. Später 40 eigene Läden. Und dann vier Wochen ohne Führerschein.
 ---
 <video controls playsinline preload="metadata" poster="/videos/folge-1-klapptisch-weimar.jpg" style="width:100%;max-width:420px;display:block;margin:0 auto 22px;border-radius:14px">
-<source src="/videos/folge-1-klapptisch-weimar.mp4" type="video/mp4">
+<source src="/videos/folge-1-klapptisch-weimar.mp4?v=2" type="video/mp4">
 </video>
 
 Ein Klapptisch. Ein Meter mal ein Meter. Darauf Musikkassetten und billige LCD-Uhren. Am Abend hatte ich **50.000 Mark** eingenommen. An einem einzigen Tag. In Weimar.
@@ -33,7 +33,7 @@ Mit meinem ersten Partner habe ich zusammen aufgebaut. Aber das war nicht wirkli
 
 Danach war ich Handelsvertreter in Ostsachsen, für einen kleinen Spielwaren-Importeur. Dort traf ich meinen zweiten Partner. Wir machten Großhandel: ich die Spielwaren und Plüschtiere aus China, er Kaffee und Süßwaren. Zusammen waren wir unschlagbar.
 
-Ich lebte wie ein angehender Millionär. Ich, der Junge vom Sperrmüll. Erst drei, später sechs Monate Urlaub im Jahr. Und eine Filiale nach der anderen, am Ende 40 eigene Geschäfte. Immer hart am Wind gesegelt. Rund zehn Jahre ging das gut.
+Ich lebte wie ein angehender Millionär. Ich, der Junge vom Sperrmüll. Erst drei, später sechs Monate Urlaub im Jahr. Ich hatte die Wahl zwischen einem großen Auto und Steuern zahlen. Die Entscheidung ist mir nicht schwer gefallen. Und eine Filiale nach der anderen, am Ende 40 eigene Geschäfte. Ohne Geld von der Bank. Immer hart am Wind gesegelt. Rund zehn Jahre ging das gut.
 
 ## Vier Wochen
 
