@@ -108,16 +108,20 @@ WOCHE = '''<section class="box"><h2>Worüber ich schreibe</h2>
 <b>Freitag</b><span>Behörden-Freitag: Visum, Bank, Führerschein</span>
 <b>Samstag</b><span>Udon entdecken: Märkte, Natur, Ausflüge</span>
 <b>Sonntag</b><span>Stammtisch</span>
+<b>Dazu</b><span>jeden Samstag der Wochenüberblick: was nächste Woche in Udon und im Isan los ist</span>
 </div></section>'''
 
 def baue():
     posts = lade()
     # Startseite
+    wu = next((p for p in posts if p['rubrik'] == 'Wochenüberblick'), None)
+    wochen_box = (f'<section class="box liste"><h2>Diese Woche in Udon und im Isan</h2>{eintrag(wu)}</section>' if wu else '')
     neueste = ''.join(eintrag(p) for p in posts[:5]) or '<p class="datum">Die ersten Beiträge kommen in Kürze.</p>'
     start = f'''<section class="hero"><img src="peter.jpg" alt="Peter Knauf">
 <h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
 <p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></section>
 {STAMM_BOX.replace('WURZEL','')}
+{wochen_box}
 {WETTER}
 <section class="box liste"><h2>Neu im Blog</h2>{neueste}<a class="btn hell" href="blog/">Alle Beiträge</a></section>
 {WOCHE}
