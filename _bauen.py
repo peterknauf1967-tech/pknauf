@@ -15,6 +15,14 @@ WA = 'https://wa.me/66962961811'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=17.421264,102.819447'
 STAMM_ERSTER = datetime.date(2026, 12, 20)
 
+import json
+PERSON = {"@type":"Person","@id":BASIS+"/#peter","name":"Peter Knauf","url":BASIS+"/","image":BASIS+"/peter.jpg",
+  "jobTitle":"Blogger, Rentner in Udon Thani","homeLocation":{"@type":"Place","name":"Udon Thani, Thailand"},
+  "knowsLanguage":["de","en"],"worksFor":{"@type":"Organization","name":"Luxfox Limited","url":"https://luxfox.net"},
+  "sameAs":["https://luxfox.net","https://www.youtube.com/watch?v=wuk7Feevt50"]}
+def ld(obj): return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+INDEXNOW_KEY = "0b50b3db9d634786aafedbd6a070334d"
+
 def datum_de(d): return f'{d.day}. {MONATE[d.month-1]} {d.year}'
 
 def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
@@ -24,9 +32,9 @@ def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(titel)}</title>
 <meta name="description" content="{html.escape(beschreibung)}">
-<link rel="canonical" href="{BASIS}{pfad}">
+<link rel="canonical" href="{BASIS}{pfad}"><link rel="alternate" hreflang="de" href="{BASIS}{pfad}">
 <meta property="og:title" content="{html.escape(titel)}"><meta property="og:description" content="{html.escape(beschreibung)}">
-<meta property="og:type" content="article"><meta property="og:url" content="{BASIS}{pfad}"><meta property="og:image" content="{BASIS}/peter.jpg">
+<meta property="og:type" content="{'website' if pfad=='/' else 'article'}"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Peter in Udon"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Peter Knauf"><meta name="geo.region" content="TH-41"><meta name="geo.placename" content="Udon Thani"><meta property="og:url" content="{BASIS}{pfad}"><meta property="og:image" content="{BASIS}/peter.jpg">
 <link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="{BASIS}/feed.xml">
 <link rel="icon" href="{w}peter.jpg">
 <style>{CSS}</style>{extra_kopf}
@@ -135,7 +143,9 @@ def baue():
     open('index.html', 'w', encoding='utf-8').write(seite(
         'Peter in Udon · Peter Knauf: krank, pleite gewesen, trotzdem ausgewandert',
         'Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.',
-        '/', start))
+        '/', start, 0, ld({"@context":"https://schema.org","@graph":[PERSON,
+          {"@type":"WebSite","@id":BASIS+"/#site","url":BASIS+"/","name":"Peter in Udon","inLanguage":"de","publisher":{"@id":BASIS+"/#peter"}},
+          {"@type":"Blog","url":BASIS+"/blog/","name":"Peter in Udon","inLanguage":"de","author":{"@id":BASIS+"/#peter"}}]})))
     # Blog-Übersicht
     os.makedirs('blog', exist_ok=True)
     alle = ''.join(eintrag(p, '../') for p in posts)
@@ -151,7 +161,11 @@ def baue():
 {STAMM_BOX.replace('WURZEL','../../') if p["rubrik"] != 'Stammtisch' else ''}
 <p style="text-align:center"><a class="btn hell" href="../">Alle Beiträge</a></p>{naechster_stammtisch()}'''
         open(f'blog/{p["slug"]}/index.html', 'w', encoding='utf-8').write(
-            seite(p['titel'] + ' · Peter in Udon', p['teaser'], f'/blog/{p["slug"]}/', inhalt, 2))
+            seite(p['titel'] + ' · Peter in Udon', p['teaser'], f'/blog/{p["slug"]}/', inhalt, 2,
+                 ld({"@context":"https://schema.org","@type":"BlogPosting","headline":p['titel'][:110],"description":p['teaser'],
+                     "datePublished":p['datum'],"dateModified":p['datum'],"inLanguage":"de","image":BASIS+"/peter.jpg",
+                     "mainEntityOfPage":f'{BASIS}/blog/{p["slug"]}/',"articleSection":p['rubrik'],
+                     "author":PERSON,"publisher":{"@type":"Person","name":"Peter Knauf","url":BASIS+"/"}})))
     # Stammtisch-Seite
     os.makedirs('stammtisch', exist_ok=True)
     st = next((p for p in posts if p['rubrik'] == 'Stammtisch'), None)
@@ -173,10 +187,11 @@ def baue():
     open('feed.xml', 'w', encoding='utf-8').write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Peter in Udon</title><link>{BASIS}/</link>'
         f'<description>Peter Knauf über das Leben als deutscher Rentner in Udon Thani</description><language>de</language>\n{items}</channel></rss>\n')
-    urls = ['/', '/blog/', '/stammtisch/'] + [f'/blog/{p["slug"]}/' for p in posts]
+    neu = posts[0]['datum'] if posts else datetime.date.today().isoformat()
+    urls = [('/', neu), ('/blog/', neu), ('/stammtisch/', neu)] + [(f'/blog/{p["slug"]}/', p['datum']) for p in posts]
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'<url><loc>{BASIS}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+        + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
     open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASIS}/sitemap.xml\n')
     print(len(posts), 'Beiträge gebaut')
 

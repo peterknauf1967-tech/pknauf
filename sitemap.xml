@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://pknauf.com/</loc></url>
-<url><loc>https://pknauf.com/blog/</loc></url>
-<url><loc>https://pknauf.com/stammtisch/</loc></url>
-<url><loc>https://pknauf.com/blog/wochenueberblick-kw51/</loc></url>
-<url><loc>https://pknauf.com/blog/folge-1-klapptisch-weimar/</loc></url>
-<url><loc>https://pknauf.com/blog/stammtisch-udon/</loc></url>
+<url><loc>https://pknauf.com/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://pknauf.com/blog/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://pknauf.com/stammtisch/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://pknauf.com/blog/wochenueberblick-kw51/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://pknauf.com/blog/folge-1-klapptisch-weimar/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://pknauf.com/blog/stammtisch-udon/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
