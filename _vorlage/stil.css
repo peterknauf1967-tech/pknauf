@@ -1,37 +1,58 @@
-:root{--ink:#20242a;--muted:#5c6570;--sand:#faf6f0;--card:#fff;--sea:#0e7c86;--sea2:#0a5f67;--sun:#e8a24a;--line:#e9e2d6;--rot:#c0392b}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;font-size:1.05rem}
-a{color:var(--sea)}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
-.nav .name{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
-.nav nav a{text-decoration:none;font-weight:600;margin-left:14px;font-size:.95rem}
-.hero{padding:40px 0 26px;text-align:center}
-.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 36px rgba(32,36,42,.16)}
-.hero h1{font-size:2rem;margin-top:16px;letter-spacing:-.02em;line-height:1.25}
-.hero .claim{max-width:580px;margin:12px auto 0;color:var(--muted)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:20px 0}
-.box h2{font-size:1.25rem;color:var(--sea2);margin-bottom:8px;line-height:1.3}
+/* pknauf.com – Stil 18.12.2026 (Konzept „Drei Homepages“): weiß, Indigo + Safran, Literata zum Lesen, Public Sans für Überschriften */
+:root{--ink:#1c1c1c;--muted:#4f5560;--bg:#fff;--indigo:#1d3570;--indigo2:#152750;--safran:#f2b53a;--line:#e2e2e2;--soft:#f5f6f8;--wa:#0b7a3e}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{font-family:Literata,Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:18.5px;-webkit-text-size-adjust:100%}
+a{color:var(--indigo)}
+h1,h2,h3,.nav,.btn,.rub,.datum,.woche,.wetter,.st-datum,footer,.eintrag time{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.nav{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:2px solid var(--indigo)}
+.nav .name{font-weight:800;text-decoration:none;color:var(--indigo);font-size:1.15rem}
+.nav nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:600;font-size:1rem;color:var(--ink)}
+.nav nav a:hover{color:var(--indigo)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:40px 0 34px}
+.hero img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 15%;border-radius:4px}
+.hero h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.015em;color:var(--indigo);font-weight:800;margin-bottom:14px}
+.hero .claim{color:var(--ink)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:280px}}
+.box{padding:26px 0;border-top:1px solid var(--line)}
+.box h2{font-size:1.3rem;color:var(--indigo);margin-bottom:10px;line-height:1.3;font-weight:800}
 .box p+p{margin-top:10px}
-.stamm{border:2px solid var(--sun);background:#fffaf0}
-.stamm .wann{font-size:1.2rem;font-weight:800;margin:6px 0}
-.btn{display:inline-block;margin:10px 8px 0 0;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.98rem;background:var(--sea);color:#fff}
-.btn.wa{background:#1fa855}.btn.hell{background:#fff;color:var(--sea2);border:2px solid var(--sea)}
-.wetter{display:flex;gap:10px 22px;flex-wrap:wrap;font-weight:700}
-.wetter small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
-.liste a.eintrag{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-top:1px solid var(--line)}
-.liste a.eintrag:first-child{border-top:0}
-.rub{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--sea);border-radius:999px;padding:2px 10px}
-.eintrag h3{font-size:1.12rem;margin:6px 0 2px;line-height:1.35}
-.eintrag p,.datum{color:var(--muted);font-size:.92rem}
-.woche{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.97rem}
-.woche b{color:var(--sea2)}
-article h1{font-size:1.75rem;line-height:1.3;margin:10px 0 6px}
-article h2{font-size:1.2rem;margin:22px 0 6px;color:var(--sea2)}
+/* Stammtisch als Termin-Streifen */
+.stamm{background:var(--safran);border:0;margin:0 -20px;padding:24px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:start}
+.st-datum{text-align:center;line-height:1;border-right:2px solid rgba(0,0,0,.25);padding-right:22px;min-width:84px}
+.st-datum b{display:block;font-size:3rem;font-weight:800}
+.st-datum span{font-size:.95rem;font-weight:700}
+.stamm h2{color:var(--ink);font-size:1.35rem;margin:0 0 4px}
+.stamm .wann{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;margin:0 0 8px}
+.stamm .btns{grid-column:1/-1}
+.stamm .btn.hell{background:transparent;border-color:var(--ink);color:var(--ink)}
+@media(max-width:560px){.stamm{grid-template-columns:minmax(0,1fr)}.st-datum{border-right:0;padding-right:0;text-align:left;display:flex;gap:10px;align-items:baseline}.st-datum b{font-size:2.4rem}}
+@media(min-width:921px){.stamm{margin:0;border-radius:4px}}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:700;font-size:1rem;background:var(--indigo);color:#fff}
+.btn:hover{background:var(--indigo2)}
+.btn.wa{background:var(--ink);color:#fff}
+.btn.hell{background:#fff;color:var(--indigo);border:2px solid var(--indigo)}
+.wetter{display:flex;gap:8px 22px;flex-wrap:wrap;font-weight:700;font-size:1rem}
+.wetter small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+.liste a.eintrag{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;text-decoration:none;color:var(--ink);padding:14px 0;border-top:1px solid var(--line)}
+.liste a.eintrag time{color:var(--muted);font-size:.9rem;padding-top:4px}
+.liste a.eintrag h3{font-size:1.15rem;margin:0 0 2px;line-height:1.35;color:var(--indigo);font-weight:700}
+.liste a.eintrag:hover h3{text-decoration:underline}
+.liste a.eintrag p{color:var(--muted);font-size:1rem}
+@media(max-width:560px){.liste a.eintrag{grid-template-columns:minmax(0,1fr)}}
+.rub{display:inline-block;font-size:.9rem;font-weight:700;color:var(--indigo)}
+.datum{color:var(--muted);font-size:.95rem}
+.woche{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem;color:var(--ink)}
+.woche b{color:var(--indigo)}
+.zwei{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:640px){.zwei{grid-template-columns:minmax(0,1fr)}}
+article h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;margin:8px 0 6px;color:var(--indigo)}
+article h2{font-size:1.25rem;margin:24px 0 6px;color:var(--indigo)}
 article p{margin:12px 0}
-article ul,article ol{margin:12px 0 12px 22px}
-article img{max-width:100%;border-radius:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.6rem}.nav nav a{margin:0 12px 0 0}}
-footer{text-align:center;padding:30px 0 26px;color:#8a9199;font-size:.8rem}
-footer a{color:#8a9199}
+article ul,article ol{margin:12px 0 12px 24px}
+article img{max-width:100%;border-radius:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0 26px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--muted)}

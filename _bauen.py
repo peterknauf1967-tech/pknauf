@@ -24,6 +24,8 @@ def ld(obj): return '<script type="application/ld+json">'+json.dumps(obj,ensure_
 INDEXNOW_KEY = "0b50b3db9d634786aafedbd6a070334d"
 
 def datum_de(d): return f'{d.day}. {MONATE[d.month-1]} {d.year}'
+KURZ = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.']
+def datum_kurz(d): return f'{d.day}. {KURZ[d.month-1]}'
 
 def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
     w = '../' * tiefe
@@ -37,6 +39,8 @@ def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
 <meta property="og:type" content="{'website' if pfad=='/' else 'article'}"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Peter in Udon"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Peter Knauf"><meta name="geo.region" content="TH-41"><meta name="geo.placename" content="Udon Thani"><meta property="og:url" content="{BASIS}{pfad}"><meta property="og:image" content="{BASIS}/peter.jpg">
 <link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="{BASIS}/feed.xml">
 <link rel="icon" href="{w}peter.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>{extra_kopf}
 </head><body><div class="wrap">
 <div class="nav"><a class="name" href="{w or './'}">Peter in Udon</a>
@@ -62,8 +66,8 @@ def lade():
     return posts
 
 def eintrag(p, w=''):
-    return (f'<a class="eintrag" href="{w}blog/{p["slug"]}/"><span class="rub">{html.escape(p["rubrik"])}</span>'
-            f'<h3>{html.escape(p["titel"])}</h3><p>{html.escape(p["teaser"])}</p><span class="datum">{datum_de(p["d"])}</span></a>')
+    return (f'<a class="eintrag" href="{w}blog/{p["slug"]}/"><time datetime="{p["datum"]}">{datum_kurz(p["d"])}</time>'
+            f'<div><h3>{html.escape(p["titel"])}</h3><p>{html.escape(p["teaser"])}</p></div></a>')
 
 def naechster_stammtisch():
     # wird im Browser berechnet, damit die Seite nicht jede Woche neu gebaut werden muss
@@ -74,22 +78,23 @@ var erster=new Date({STAMM_ERSTER.year},{STAMM_ERSTER.month-1},{STAMM_ERSTER.day
 var d=new Date(jetzt);d.setHours(17,0,0,0);
 while(d.getDay()!==0||d<jetzt)d.setDate(d.getDate()+1);
 if(d<erster)d=erster;
-var m={MONATE};e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', ab 15 Uhr';}})();
+var m={MONATE};e.textContent='Sonntag, '+d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+', ab 15 Uhr';
+var t=document.getElementById('stTag'),k=document.getElementById('stMon');if(t)t.textContent=d.getDate();if(k)k.textContent={KURZ}[d.getMonth()]+' · So';}})();
 </script>'''
 
 STAMM_BOX = f'''<section class="box stamm">
-<span class="rub" style="background:var(--sun);color:#3a2a08">Jeden Sonntag</span>
-<h2 style="margin-top:8px">Deutschsprachiger Stammtisch in Udon Thani</h2>
+<div class="st-datum"><b id="stTag">{STAMM_ERSTER.day}</b><span id="stMon">{KURZ[STAMM_ERSTER.month-1]} · So</span></div>
+<div><h2>Deutschsprachiger Stammtisch, jeden Sonntag</h2>
 <p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, ab 15 Uhr</p>
 <p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, Smoothies, warme Waffeln. Günstig, gut und lecker. <strong>Zum Stammtisch: warme Waffel mit Vanilleeis und Sahne plus ein Kaffee nach Wahl für zusammen 99 Baht.</strong> Jeder bestellt, was er mag, kein Programm. Jeder ist willkommen.</p>
-<p><strong>So findet ihr hin:</strong> Bei HomePro und Kubota über die Brücke, dann 700 Meter geradeaus, und ihr seid da.</p>
-<a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
+<p><strong>So findet ihr hin:</strong> Bei HomePro und Kubota über die Brücke, dann 700 Meter geradeaus, und ihr seid da.</p></div>
+<div class="btns"><a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
 <a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
 <a class="btn hell" href="https://100blend.com/">Was es dort gibt (Karte)</a>
-<a class="btn hell" href="WURZELstammtisch/">Mehr dazu</a>
+<a class="btn hell" href="WURZELstammtisch/">Mehr dazu</a></div>
 </section>'''
 
-WETTER = '''<section class="box"><h2>Udon Thani heute</h2>
+WETTER = '''<div><h2>Udon Thani heute</h2>
 <div class="wetter" id="wetter"><span>Wetter wird geladen …</span></div>
 <script>
 (function(){var w=document.getElementById('wetter');
@@ -105,19 +110,10 @@ Promise.all([
  if(q&&q.current){var p=Math.round(q.current.pm2_5);h+='<span>Feinstaub '+p+'<small>Luft: '+luft(p)+'</small></span>';}
  w.innerHTML=h;}).catch(function(){w.innerHTML='<span>Wetter gerade nicht erreichbar.</span>';});})();
 </script>
-<p class="datum" style="margin-top:8px">Quelle: Open-Meteo, Feinstaub PM2,5 in µg/m³.</p></section>'''
+<p class="datum" style="margin-top:8px">Quelle: Open-Meteo, Feinstaub PM2,5 in µg/m³.</p></div>'''
 
-WOCHE = '''<section class="box"><h2>Worüber ich schreibe</h2>
-<div class="woche">
-<b>Montag</b><span>Neustart: wie ich fast 40 Läden aufgebaut und alles verloren habe</span>
-<b>Dienstag</b><span>Was kostet das? Preise aus dem Alltag in Udon</span>
-<b>Mittwoch</b><span>Mit halbem Herzen: krank auswandern, geht das?</span>
-<b>Donnerstag</b><span>Selbst gebaut: Apps, die ich als Rentner mit KI programmiere</span>
-<b>Freitag</b><span>Behörden-Freitag: Visum, Bank, Führerschein</span>
-<b>Samstag</b><span>Udon entdecken: Märkte, Natur, Ausflüge</span>
-<b>Sonntag</b><span>Stammtisch</span>
-<b>Dazu</b><span>jeden Samstag der Wochenüberblick: was nächste Woche in Udon und im Isan los ist</span>
-</div></section>'''
+WOCHE = '''<div><h2>Worüber ich schreibe</h2>
+<div class="woche"><span><b>Mo</b> Neustart</span><span><b>Di</b> Was kostet das?</span><span><b>Mi</b> Mit halbem Herzen</span><span><b>Do</b> Selbst gebaut</span><span><b>Fr</b> Behörden</span><span><b>Sa</b> Udon entdecken und Wochenüberblick</span><span><b>So</b> Stammtisch</span></div></div>'''
 
 def baue():
     posts = lade()
@@ -125,19 +121,18 @@ def baue():
     wu = next((p for p in posts if p['rubrik'] == 'Wochenüberblick'), None)
     wochen_box = (f'<section class="box liste"><h2>Diese Woche in Udon und im Isan</h2>{eintrag(wu)}</section>' if wu else '')
     neueste = ''.join(eintrag(p) for p in posts[:5]) or '<p class="datum">Die ersten Beiträge kommen in Kürze.</p>'
-    start = f'''<section class="hero"><img src="peter.jpg" alt="Peter Knauf">
+    start = f'''<section class="hero"><div>
 <h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
-<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></section>
+<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></div>
+<img src="peter.jpg" alt="Peter Knauf" width="400" height="400"></section>
 {STAMM_BOX.replace('WURZEL','')}
-{wochen_box}
-{WETTER}
 <section class="box liste"><h2>Neu im Blog</h2>{neueste}<a class="btn hell" href="blog/">Alle Beiträge</a></section>
-{WOCHE}
-<div class="grid2">
-<section class="box"><h2>📱 Meine Apps</h2><p>Über 25 kostenlose Helfer für Deutschsprachige in Thailand: Euro-Baht-Rechner mit Preis-Kamera, Visum-Tracker, Notfallkarte auf Thai und mehr.</p><a class="btn" href="https://luxfox.net/apps/">Apps öffnen</a></section>
-<section class="box"><h2>🦊 Luxfox Limited</h2><p>Meine Firma in Hongkong. Sie arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
+<section class="box zwei">{WOCHE}{WETTER}</section>
+<div class="box grid2">
+<section><h2>Meine Apps</h2><p>Über 25 kostenlose Helfer für Deutschsprachige in Thailand: Euro-Baht-Rechner mit Preis-Kamera, Visum-Tracker, Notfallkarte auf Thai und mehr.</p><a class="btn" href="https://luxfox.net/apps/">Apps öffnen</a></section>
+<section><h2>Luxfox Limited</h2><p>Meine Firma in Hongkong. Sie arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
 </div>
-<section class="box" style="text-align:center"><h2>Direkter Draht</h2><p>Hier antwortet kein Callcenter, sondern ich.</p>
+<section class="box"><h2>Direkter Draht</h2><p>Hier antwortet kein Callcenter, sondern ich.</p>
 <a class="btn wa" href="{WA}">WhatsApp</a><a class="btn hell" href="mailto:peter@luxfox.net">peter@luxfox.net</a></section>
 {naechster_stammtisch()}'''
     open('index.html', 'w', encoding='utf-8').write(seite(
