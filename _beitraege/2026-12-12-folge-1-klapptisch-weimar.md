@@ -43,4 +43,4 @@ Dann bin ich zu schnell gefahren. Führerschein weg, vier Wochen. Klingt nach ei
 
 Wie vier Wochen ohne Führerschein ein ganzes Unternehmen umwerfen können, erzähle ich in der nächsten Folge. Nur so viel vorab: Es lag nicht an der Straße. Es lag an einem einzigen falschen Eintrag in einem Amt.
 
-*Fortsetzung folgt.*
+**Weiter:** [Folge 2: Der falsche Eintrag](/blog/folge-2-der-falsche-eintrag/)
