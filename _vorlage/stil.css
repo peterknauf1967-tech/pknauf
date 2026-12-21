@@ -24,7 +24,8 @@ h1,h2,h3,.nav,.btn,.rub,.datum,.woche,.wetter,.st-datum,footer,.eintrag time{fon
 .st-datum b{display:block;font-size:3rem;font-weight:800}
 .st-datum span{font-size:.95rem;font-weight:700}
 .stamm h2{color:var(--ink);font-size:1.35rem;margin:0 0 4px}
-.stamm .wann{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;margin:0 0 8px}
+.stamm .wann{font-family:"Public Sans",system-ui,sans-serif;font-weight:900;font-size:1.3rem;margin:0 0 10px}
+.stamm p+p{margin-top:8px}
 .stamm .btns{grid-column:1/-1}
 .stamm .btn.hell{background:transparent;border-color:var(--ink);color:var(--ink)}
 @media(max-width:560px){.stamm{grid-template-columns:minmax(0,1fr)}.st-datum{border-right:0;padding-right:0;text-align:left;display:flex;gap:10px;align-items:baseline}.st-datum b{font-size:2.4rem}}

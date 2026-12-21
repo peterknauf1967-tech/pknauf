@@ -40,7 +40,7 @@ def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
 <link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="{BASIS}/feed.xml">
 <link rel="icon" href="{w}peter.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{extra_kopf}
 </head><body><div class="wrap">
 <div class="nav"><a class="name" href="{w or './'}">Peter in Udon</a>
@@ -86,7 +86,11 @@ STAMM_BOX = f'''<section class="box stamm">
 <div class="st-datum"><b id="stTag">{STAMM_ERSTER.day}</b><span id="stMon">{KURZ[STAMM_ERSTER.month-1]} · So</span></div>
 <div><h2>Deutschsprachiger Stammtisch, jeden Sonntag</h2>
 <p class="wann" id="stammDatum">Sonntag, {datum_de(STAMM_ERSTER)}, ab 15 Uhr</p>
-<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao. Kaffee, Smoothies, warme Waffeln. Günstig, gut und lecker. <strong>Zum Stammtisch: warme Waffel mit Vanilleeis und Sahne plus ein Kaffee nach Wahl für zusammen 99 Baht.</strong> Jeder bestellt, was er mag, kein Programm. Jeder ist willkommen.</p>
+<p>In Lexys Smoothie Lab, dem Laden meiner Freundin, in Ban Sam Phrao.</p>
+<p><strong>Warme Waffel mit Vanilleeis und Sahne plus ein Kaffee nach Wahl für zusammen 99 Baht.</strong> Oder ein kühles Bier und kleine Snacks.</p>
+<p>Jeder bestellt, was er mag, kein Programm. Jeder ist willkommen. Gesellschafts- und Kartenspiele sind da.</p>
+<p>Wir sind noch im Aufbau, nicht alles ist schon perfekt. Sonderwünsche? Einfach vorher per WhatsApp fragen :)</p>
+<p>Vorschläge für passendere Zeiten sind willkommen.</p>
 <p><strong>So findet ihr hin:</strong> Bei HomePro und Kubota über die Brücke, dann 700 Meter geradeaus, und ihr seid da.</p></div>
 <div class="btns"><a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
 <a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
