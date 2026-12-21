@@ -7,6 +7,8 @@ teaser: Eine goldene Kreditkarte, zerschnitten mit einem Lächeln. Ein verlorene
 <source src="/videos/folge-2-der-falsche-eintrag.mp4?v=1" type="video/mp4">
 </video>
 
+<p style="text-align:center"><a href="https://youtu.be/leOutsVFkIY">Auch auf YouTube ansehen</a></p>
+
 Ein Hotel in Süddeutschland. Ich bin mit meiner damaligen Frau auf Geschäftsreise. Beim Auschecken lege ich meine **goldene Mastercard** auf den Tresen. Die Dame am Empfang nimmt sie, greift zur Schere und schneidet sie vor unseren Augen durch. Mit einem Lächeln. Fast mit Genugtuung. Warum, wusste ich in dem Moment nicht.
 
 Wer [Folge 1](/blog/folge-1-klapptisch-weimar/) kennt, weiß: Ich hatte damals 40 eigene Läden. Und ich hatte vier Wochen keinen Führerschein.
