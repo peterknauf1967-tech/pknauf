@@ -120,18 +120,32 @@ def baue():
     # Startseite
     wu = next((p for p in posts if p['rubrik'] == 'Wochenüberblick'), None)
     wochen_box = (f'<section class="box liste"><h2>Diese Woche in Udon und im Isan</h2>{eintrag(wu)}</section>' if wu else '')
+    folgen = ''.join(eintrag(p) for p in sorted((p for p in posts if p['rubrik'] == 'Meine Geschichte'), key=lambda p: p['datum']))
     neueste = ''.join(eintrag(p) for p in posts[:5]) or '<p class="datum">Die ersten Beiträge kommen in Kürze.</p>'
     start = f'''<section class="hero"><div>
 <h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
 <p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></div>
 <img src="peter.jpg" alt="Peter Knauf" width="400" height="400"></section>
 {STAMM_BOX.replace('WURZEL','')}
+<section class="box liste"><h2>Meine Geschichte: Vom Millionär zum Tellerwäscher</h2><p>Alle Folgen meiner Geschichte, als Video und zum Lesen. Neue Folgen kommen laufend dazu.</p>{folgen}<a class="btn" href="https://www.youtube.com/playlist?list=PLUYnlGAB_YCY">Alle Folgen auf YouTube</a></section>
+<div class="box grid2">
+<section><h2>Meine Apps, kostenlos</h2><p>Über 25 Helfer für Deutschsprachige in Thailand. Die meistgenutzten direkt:</p>
+<ul class="appliste">
+<li><a href="https://luxfox.net/apps/apps/waehrungsrechner.html">Währungsrechner Euro–Baht</a> mit Preis-Kamera</li>
+<li><a href="https://luxfox.net/apps/apps/wechselkurs-alarm.html">Wechselkurs-Alarm</a></li>
+<li><a href="https://luxfox.net/apps/apps/visum-tracker.html">Visum-Tracker</a></li>
+<li><a href="https://luxfox.net/apps/apps/notfallkarte.html">Notfallkarte auf Thai</a></li>
+<li><a href="https://luxfox.net/apps/apps/diabetes-umrechner.html">Diabetes-Umrechner</a></li>
+</ul><a class="btn" href="https://luxfox.net/apps/">Alle Apps öffnen</a></section>
+<section><h2>Was ich sonst mache</h2><p>Meine Firma <strong>Luxfox Limited</strong> sitzt in Hongkong und arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p>
+<ul class="appliste">
+<li><a href="https://luxfox.net">Luxfox Limited</a>: die Firma</li>
+<li><a href="https://luxfox.net/shop.html">Luxfox Shop</a>: Rotlicht und Nah-Infrarot</li>
+<li><a href="https://luxfox.net/apps/">Expat-Apps</a>: alle Helfer auf einen Blick</li>
+</ul><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
+</div>
 <section class="box liste"><h2>Neu im Blog</h2>{neueste}<a class="btn hell" href="blog/">Alle Beiträge</a></section>
 <section class="box zwei">{WOCHE}{WETTER}</section>
-<div class="box grid2">
-<section><h2>Meine Apps</h2><p>Über 25 kostenlose Helfer für Deutschsprachige in Thailand: Euro-Baht-Rechner mit Preis-Kamera, Visum-Tracker, Notfallkarte auf Thai und mehr.</p><a class="btn" href="https://luxfox.net/apps/">Apps öffnen</a></section>
-<section><h2>Luxfox Limited</h2><p>Meine Firma in Hongkong. Sie arbeitet international: Wellness-Produkte, Software und digitale Dienste.</p><a class="btn hell" href="https://luxfox.net">luxfox.net</a></section>
-</div>
 <section class="box"><h2>Direkter Draht</h2><p>Hier antwortet kein Callcenter, sondern ich.</p>
 <a class="btn wa" href="{WA}">WhatsApp</a><a class="btn hell" href="mailto:peter@luxfox.net">peter@luxfox.net</a></section>
 {naechster_stammtisch()}'''
