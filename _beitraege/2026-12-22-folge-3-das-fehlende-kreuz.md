@@ -7,6 +7,8 @@ teaser: Zehn Jahre Insolvenz, dann der Brief: „Herzlichen Glückwunsch, abgesc
 <source src="/videos/folge-3-das-fehlende-kreuz.mp4?v=1" type="video/mp4">
 </video>
 
+<p style="text-align:center"><a href="https://youtu.be/TVL5aRD3Q78">Auch auf YouTube ansehen</a></p>
+
 Ein Brief vom Gericht. „Herzlichen Glückwunsch. Ihre Insolvenz und Wohlverhaltensphase sind abgeschlossen.“ Zehn Jahre hatte ich auf diesen Brief gewartet. Ich las weiter. „Ihre Restschuld beträgt …“ **Eine Million zweihunderttausend Euro.**
 
 Ich bin Peter, ich lebe heute in Udon Thani. Meine Insolvenz hat fast zwanzig Jahre gedauert. Wie das geht, erzähle ich hier. Wie es dazu kam, steht in [Folge 2](/blog/folge-2-der-falsche-eintrag/).
