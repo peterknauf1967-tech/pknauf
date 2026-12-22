@@ -47,4 +47,4 @@ Ein Jahr lang ging das so. Jede schlechte Meldung war schneller als jede Richtig
 
 Wie es weiterging, erzähle ich in der nächsten Folge. Ein Rat für heute: Was an ein Amt geht, immer per Einschreiben mit Rückschein.
 
-*Fortsetzung folgt.*
+**Weiter:** [Folge 3: Das fehlende Kreuz](/blog/folge-3-das-fehlende-kreuz/)
