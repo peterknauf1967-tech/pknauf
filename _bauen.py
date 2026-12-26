@@ -135,7 +135,7 @@ def baue():
 <div class="box grid2">
 <section><h2>Meine Apps, kostenlos</h2><p>Über 25 Helfer für Deutschsprachige in Thailand. Die meistgenutzten direkt:</p>
 <ul class="appliste">
-<li><a href="https://luxfox.net/apps/apps/waehrungsrechner.html">Währungsrechner Euro–Baht</a> mit Preis-Kamera</li>
+<li><a href="https://luxfox.net/app/">Währungsrechner Euro–Baht</a> mit Preis-Kamera</li>
 <li><a href="https://luxfox.net/apps/apps/wechselkurs-alarm.html">Wechselkurs-Alarm</a></li>
 <li><a href="https://luxfox.net/apps/apps/visum-tracker.html">Visum-Tracker</a></li>
 <li><a href="https://luxfox.net/apps/apps/notfallkarte.html">Notfallkarte auf Thai</a></li>
