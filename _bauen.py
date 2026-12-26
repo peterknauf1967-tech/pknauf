@@ -44,7 +44,7 @@ def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
 <style>{CSS}</style>{extra_kopf}
 </head><body><div class="wrap">
 <div class="nav"><a class="name" href="{w or './'}">Peter in Udon</a>
-<nav><a href="{w}blog/">Blog</a><a href="{w}stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a></nav></div>
+<nav><a href="{w}#geschichte">Meine Geschichte</a><a href="{w}blog/">Blog</a><a href="{w}stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a></nav></div>
 {inhalt}
 <footer>© 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong<br>
 <a href="https://luxfox.net/impressum.html">Impressum</a> · <a href="https://luxfox.net/datenschutz.html">Datenschutz</a> · <a href="{w}feed.xml">RSS</a><br>
@@ -128,10 +128,11 @@ def baue():
     neueste = ''.join(eintrag(p) for p in posts[:5]) or '<p class="datum">Die ersten Beiträge kommen in Kürze.</p>'
     start = f'''<section class="hero"><div>
 <h1>Krank, pleite gewesen, trotzdem ausgewandert.</h1>
-<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p></div>
+<p class="claim">Ich bin Peter Knauf, Jahrgang 1967, Rentner in Udon Thani. Hier schreibe ich unter meinem echten Namen, wie das Leben in Thailand wirklich ist, und lade jeden Sonntag zum Stammtisch ein.</p>
+<p><a class="btn" href="blog/folge-1-klapptisch-weimar/">Meine Geschichte ab Folge 1</a> <a class="btn hell" href="stammtisch/">Zum Stammtisch</a></p></div>
 <img src="peter.jpg" alt="Peter Knauf" width="400" height="400"></section>
+<section class="box liste" id="geschichte"><h2>Meine Geschichte: Vom Millionär zum Tellerwäscher</h2><p>Alle Folgen meiner Geschichte, als Video und zum Lesen. Neue Folgen kommen laufend dazu.</p>{folgen}<a class="btn" href="https://www.youtube.com/playlist?list=PLUYnlGAB_YCY">Alle Folgen auf YouTube</a></section>
 {STAMM_BOX.replace('WURZEL','')}
-<section class="box liste"><h2>Meine Geschichte: Vom Millionär zum Tellerwäscher</h2><p>Alle Folgen meiner Geschichte, als Video und zum Lesen. Neue Folgen kommen laufend dazu.</p>{folgen}<a class="btn" href="https://www.youtube.com/playlist?list=PLUYnlGAB_YCY">Alle Folgen auf YouTube</a></section>
 <div class="box grid2">
 <section><h2>Meine Apps, kostenlos</h2><p>Über 25 Helfer für Deutschsprachige in Thailand. Die meistgenutzten direkt:</p>
 <ul class="appliste">
