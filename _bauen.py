@@ -27,14 +27,16 @@ def datum_de(d): return f'{d.day}. {MONATE[d.month-1]} {d.year}'
 KURZ = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.']
 def datum_kurz(d): return f'{d.day}. {KURZ[d.month-1]}'
 
-def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
+def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf='', en=None):
+    # en = Pfad der englischen Fassung (hreflang + Sprachumschalter), siehe _englisch.py
     w = '../' * tiefe
+    hl = (f'<link rel="alternate" hreflang="en" href="{BASIS}{en}"><link rel="alternate" hreflang="x-default" href="{BASIS}{pfad}">' if en else '')
     return f'''<!DOCTYPE html>
 <html lang="de"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(titel)}</title>
 <meta name="description" content="{html.escape(beschreibung)}">
-<link rel="canonical" href="{BASIS}{pfad}"><link rel="alternate" hreflang="de" href="{BASIS}{pfad}">
+<link rel="canonical" href="{BASIS}{pfad}"><link rel="alternate" hreflang="de" href="{BASIS}{pfad}">{hl}
 <meta property="og:title" content="{html.escape(titel)}"><meta property="og:description" content="{html.escape(beschreibung)}">
 <meta property="og:type" content="{'website' if pfad=='/' else 'article'}"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Peter in Udon"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Peter Knauf"><meta name="geo.region" content="TH-41"><meta name="geo.placename" content="Udon Thani"><meta property="og:url" content="{BASIS}{pfad}"><meta property="og:image" content="{BASIS}/peter.jpg">
 <link rel="alternate" type="application/rss+xml" title="Peter in Udon" href="{BASIS}/feed.xml">
@@ -44,7 +46,7 @@ def seite(titel, beschreibung, pfad, inhalt, tiefe=0, extra_kopf=''):
 <style>{CSS}</style>{extra_kopf}
 </head><body><div class="wrap">
 <div class="nav"><a class="name" href="{w or './'}">Peter in Udon</a>
-<nav><a href="{w}#geschichte">Meine Geschichte</a><a href="{w}blog/">Blog</a><a href="{w}stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a></nav></div>
+<nav><a href="{w}#geschichte">Meine Geschichte</a><a href="{w}blog/">Blog</a><a href="{w}stammtisch/">Stammtisch</a><a href="https://luxfox.net/apps/">Apps</a><a href="{en or "/en/"}" lang="en" hreflang="en">English</a></nav></div>
 {inhalt}
 <footer>© 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong<br>
 <a href="https://luxfox.net/impressum.html">Impressum</a> · <a href="https://luxfox.net/datenschutz.html">Datenschutz</a> · <a href="{w}feed.xml">RSS</a><br>
@@ -121,6 +123,8 @@ WOCHE = '''<div><h2>Worüber ich schreibe</h2>
 
 def baue():
     posts = lade()
+    import _englisch
+    en_pfade = _englisch.pfade()
     # Startseite
     wu = next((p for p in posts if p['rubrik'] == 'Wochenüberblick'), None)
     wochen_box = (f'<section class="box liste"><h2>Diese Woche in Udon und im Isan</h2>{eintrag(wu)}</section>' if wu else '')
@@ -159,7 +163,7 @@ def baue():
         'Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.',
         '/', start, 0, ld({"@context":"https://schema.org","@graph":[PERSON,
           {"@type":"WebSite","@id":BASIS+"/#site","url":BASIS+"/","name":"Peter in Udon","inLanguage":"de","publisher":{"@id":BASIS+"/#peter"}},
-          {"@type":"Blog","url":BASIS+"/blog/","name":"Peter in Udon","inLanguage":"de","author":{"@id":BASIS+"/#peter"}}]})))
+          {"@type":"Blog","url":BASIS+"/blog/","name":"Peter in Udon","inLanguage":"de","author":{"@id":BASIS+"/#peter"}}]}), en="/en/"))
     # Blog-Übersicht
     os.makedirs('blog', exist_ok=True)
     alle = ''.join(eintrag(p, '../') for p in posts)
@@ -179,7 +183,7 @@ def baue():
                  ld({"@context":"https://schema.org","@type":"BlogPosting","headline":p['titel'][:110],"description":p['teaser'],
                      "datePublished":p['datum'],"dateModified":p['datum'],"inLanguage":"de","image":BASIS+"/peter.jpg",
                      "mainEntityOfPage":f'{BASIS}/blog/{p["slug"]}/',"articleSection":p['rubrik'],
-                     "author":PERSON,"publisher":{"@type":"Person","name":"Peter Knauf","url":BASIS+"/"}})))
+                     "author":PERSON,"publisher":{"@type":"Person","name":"Peter Knauf","url":BASIS+"/"}}), en=en_pfade.get(p["slug"])))
     # Stammtisch-Seite
     os.makedirs('stammtisch', exist_ok=True)
     st = next((p for p in posts if p['rubrik'] == 'Stammtisch'), None)
@@ -189,7 +193,7 @@ def baue():
     open('stammtisch/index.html', 'w', encoding='utf-8').write(seite(
         'Deutschsprachiger Stammtisch Udon Thani · jeden Sonntag 15 Uhr',
         'Stammtisch für Deutschsprachige in Udon Thani: jeden Sonntag ab 15 Uhr im Smoothie Lab in Ban Sam Phrao. Kaffee, Waffeln, kein Programm.',
-        '/stammtisch/', inhalt, 1, jsonld))
+        '/stammtisch/', inhalt, 1, jsonld, en='/en/get-together/'))
     # RSS (für Make: neue Einträge automatisch in die Kanäle)
     items = ''
     for p in posts[:20]:
@@ -202,7 +206,7 @@ def baue():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Peter in Udon</title><link>{BASIS}/</link>'
         f'<description>Peter Knauf über das Leben als deutscher Rentner in Udon Thani</description><language>de</language>\n{items}</channel></rss>\n')
     neu = posts[0]['datum'] if posts else datetime.date.today().isoformat()
-    urls = [('/', neu), ('/blog/', neu), ('/stammtisch/', neu)] + [(f'/blog/{p["slug"]}/', p['datum']) for p in posts]
+    urls = [('/', neu), ('/blog/', neu), ('/stammtisch/', neu)] + [(f'/blog/{p["slug"]}/', p['datum']) for p in posts] + _englisch.baue()
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
