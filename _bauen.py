@@ -160,7 +160,7 @@ def baue():
 <a class="btn wa" href="{WA}">WhatsApp</a><a class="btn hell" href="mailto:peter@luxfox.net">peter@luxfox.net</a></section>
 {naechster_stammtisch()}'''
     open('index.html', 'w', encoding='utf-8').write(seite(
-        'Peter in Udon · Peter Knauf: krank, pleite gewesen, trotzdem ausgewandert',
+        'Deutsche in Udon Thani: Stammtisch, Leben und Auswandern | Peter Knauf',
         'Peter Knauf, Rentner in Udon Thani, schreibt ehrlich über das Auswandern nach Thailand trotz Krankheit und lädt jeden Sonntag zum deutschsprachigen Stammtisch ein.',
         '/', start, 0, ld({"@context":"https://schema.org","@graph":[PERSON,
           {"@type":"WebSite","@id":BASIS+"/#site","url":BASIS+"/","name":"Peter in Udon","inLanguage":"de","publisher":{"@id":BASIS+"/#peter"}},
@@ -192,7 +192,7 @@ def baue():
     inhalt = f'''{STAMM_BOX.replace('WURZEL','../').replace('<a class="btn hell" href="../stammtisch/">Mehr dazu</a>','')}
 <article class="box">{st["html"] if st else ""}</article>{naechster_stammtisch()}'''
     open('stammtisch/index.html', 'w', encoding='utf-8').write(seite(
-        'Deutschsprachiger Stammtisch Udon Thani · jeden Sonntag 15 Uhr',
+        'Deutsche in Udon Thani: Stammtisch jeden Sonntag 15 Uhr | Peter Knauf',
         'Stammtisch für Deutschsprachige in Udon Thani: jeden Sonntag ab 15 Uhr im Smoothie Lab in Ban Sam Phrao. Kaffee, Waffeln, kein Programm.',
         '/stammtisch/', inhalt, 1, jsonld, en='/en/get-together/'))
     # RSS (für Make: neue Einträge automatisch in die Kanäle)
