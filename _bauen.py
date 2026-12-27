@@ -96,6 +96,7 @@ STAMM_BOX = f'''<section class="box stamm">
 <p><strong>So findet ihr hin:</strong> Bei HomePro und Kubota über die Brücke, dann 700 Meter geradeaus, und ihr seid da.</p></div>
 <div class="btns"><a class="btn wa" href="{WA}?text=Hallo%20Peter%2C%20ich%20komme%20zum%20Stammtisch%20am%20Sonntag.">Ich komme (WhatsApp)</a>
 <a class="btn hell" href="{MAPS}">Weg in Google Maps</a>
+<a class="btn hell" href="https://www.facebook.com/groups/4257025257923610">Unsere Facebook-Gruppe</a>
 <a class="btn hell" href="https://100blend.com/">Was es dort gibt (Karte)</a>
 <a class="btn hell" href="WURZELstammtisch/">Mehr dazu</a></div>
 </section>'''
