@@ -7,6 +7,8 @@ Wer als Deutscher in Thailand eine Thailänderin heiraten will, landet schnell i
 
 > **Kurz gesagt:** Hongkong verlangt nur die Pässe von beiden, bei Geschiedenen zusätzlich das Scheidungsurteil. Ihr meldet die Ehe mindestens 15 Tage vorher an, das geht auch schriftlich von Thailand aus. Die Hochzeit ist in Deutschland automatisch gültig. In Thailand lasst ihr sie danach beim Amphur eintragen.
 
+**Neu:** Alles auf einen Blick, auch für Österreich und die Schweiz, steht auf der Seite [Heiraten in Hongkong](/heiraten-hongkong/).
+
 ## Was ihr braucht
 
 **Der deutsche Partner**
@@ -49,12 +51,18 @@ Deutsche dürfen ohne Visum **90 Tage** in Hongkong bleiben, Thais **30 Tage**. 
 
 **Deutschland:** Ja, automatisch. Eine Eintragung beim deutschen Standesamt („Nachbeurkundung“) ist freiwillig. Sie lohnt sich aber, wenn ihr einen gemeinsamen Ehenamen wollt. In Hongkong selbst ändert sich durch die Hochzeit kein Name.
 
-**Thailand:** Damit ihr in Thailand als verheiratet geltet, zum Beispiel für ein Visum über die Ehe, lasst ihr die Hongkonger Ehe beim Amphur eintragen. Ihr heiratet dort nicht noch einmal, sondern bekommt das Formular **Kor Ror 22** (คร.22). Dafür braucht es meist eine Thai-Übersetzung und eine Beglaubigung durch das thailändische Außenministerium. Mein Tipp: Lasst die Urkunde gleich in Hongkong beim thailändischen Generalkonsulat beglaubigen. Welche Stempel euer Amphur genau sehen will, ist von Amt zu Amt verschieden. Fragt dort vorher nach.
+**Thailand:** Damit die Ämter in Thailand mit eurer Ehe arbeiten können, zum Beispiel für ein Visum über die Ehe, lasst ihr die Hongkonger Ehe beim Amphur eintragen. Ihr heiratet dort nicht noch einmal, sondern bekommt das Formular **Kor Ror 22** (คร.22). Dafür braucht es meist eine Thai-Übersetzung und eine Beglaubigung durch das thailändische Außenministerium. Mein Tipp: Lasst die Urkunde gleich in Hongkong beim thailändischen Generalkonsulat beglaubigen. Welche Stempel euer Amphur genau sehen will, ist von Amt zu Amt verschieden. Fragt dort vorher nach.
 
 ## Was ich noch prüfe
 
 - Ob Hongkong eine thailändische Amphur-Scheidung ohne Gericht anerkennt
-- Welche Agentur deutsch-thailändische Paare am besten begleitet. Ich habe drei angeschrieben und berichte, sobald Antworten da sind.
+- Welche Agentur deutsch-thailändische Paare am besten begleitet. Von drei angeschriebenen hat bisher eine geantwortet.
+
+## Wenn ihr Hilfe wollt
+
+Geantwortet hat [Marriage in Hong Kong](https://marriageinhongkong.com/de/){rel="sponsored noopener"}. Die Agentur prüft die Papiere, reicht die Anmeldung ein und plant die Termine, ab 890 € (Stand Dezember 2026). Selbst ausprobiert habe ich sie noch nicht.
+
+*Anzeige: Bucht ihr über uns, erhält meine Firma Luxfox Limited eine Provision von der Agentur.*
 
 Ihr habt in Hongkong geheiratet? Erzählt es mir am Stammtisch oder per WhatsApp. Eure Erfahrung hilft dem Nächsten mehr als jede Behördenseite.
 

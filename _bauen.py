@@ -124,7 +124,7 @@ WOCHE = '''<div><h2>Worüber ich schreibe</h2>
 
 def baue():
     posts = lade()
-    import _englisch
+    import _englisch, _heiraten
     en_pfade = _englisch.pfade()
     # Startseite
     wu = next((p for p in posts if p['rubrik'] == 'Wochenüberblick'), None)
@@ -207,7 +207,7 @@ def baue():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Peter in Udon</title><link>{BASIS}/</link>'
         f'<description>Peter Knauf über das Leben als deutscher Rentner in Udon Thani</description><language>de</language>\n{items}</channel></rss>\n')
     neu = posts[0]['datum'] if posts else datetime.date.today().isoformat()
-    urls = [('/', neu), ('/blog/', neu), ('/stammtisch/', neu)] + [(f'/blog/{p["slug"]}/', p['datum']) for p in posts] + _englisch.baue()
+    urls = [('/', neu), ('/blog/', neu), ('/stammtisch/', neu)] + [(f'/blog/{p["slug"]}/', p['datum']) for p in posts] + _englisch.baue() + _heiraten.baue()
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
