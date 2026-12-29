@@ -35,6 +35,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:13px 14p
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin:22px 0}.pk div{background:var(--card);border-radius:14px;padding:22px}.pk strong{font-size:1.9rem;display:block;margin:6px 0;color:var(--red)}
 ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:7px}
 details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:800;padding:12px 0}
+p.code{background:#fff;border:3px solid var(--red);border-radius:14px;padding:16px 20px;font-size:1.1rem}.code b{color:var(--red);font-weight:800}
 small,.s{font-size:.88rem}footer{background:var(--ink);color:#fff;padding-block:30px;font-size:.92rem}footer a{color:#fff}
 @media(max-width:560px){nav span a{margin:0 16px 0 0}.land td,.land th{display:block;border:0;padding:3px 0}.land tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}.land thead{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -80,13 +81,13 @@ def seite(l):
 <div class="warn"><h3>{t['warn'][0]}</h3><p>{t['warn'][1]}</p></div></div></section>
 <section class="band soft"><div class="in"><h2>{t['recht']}</h2><p>{t['recht_p']}</p><table class="land"><thead><tr>{''.join(f'<th>{x}</th>' for x in t['kopf'])}</tr></thead><tbody>{''.join('<tr><th>'+a+'</th><td>'+b+'</td><td>'+c+'</td></tr>' for a,b,c in t['laender'])}</tbody></table></div></section>
 <section class="band"><div class="in two"><div><h2>{t['kosten']}</h2><p>{t['kosten_p']}</p></div><table>{''.join(f'<tr><td>{a}</td><td class="n">{b}</td></tr>' for a,b in t['preise'])}</table></div></section>
-<section class="band soft" id="paket"><div class="in"><h2>{t['agentur']}</h2><p>{t['agentur_p']}</p><div class="pk">{''.join(f'<div><h3>{a}</h3><strong>{b}</strong>{c}</div>' for a,b,c in t['pakete'])}</div><a class="btn" {pl}>{t['agentur_k']}</a><p class="s">{t['anzeige']}</p></div></section>
+<section class="band soft" id="paket"><div class="in"><h2>{t['agentur']}</h2><p>{t['agentur_p']}</p><div class="pk">{''.join(f'<div><h3>{a}</h3><strong>{b}</strong>{c}</div>' for a,b,c in t['pakete'])}</div><p class="code">{t['code']}</p><a class="btn" {pl}>{t['agentur_k']}</a><p class="s">{t['anzeige']}</p></div></section>
 <section class="band"><div class="in"><h2>{t['fragen']}</h2>{''.join(f'<details{" open" if i==0 else ""}><summary>{a}</summary><p>{b}</p></details>' for i,(a,b) in enumerate(t['faq']))}</div></section>
 <section class="band sea"><div class="in"><h2>{t['peter']}</h2><p>{t['peter_p']}</p><a class="btn" href="{WA}">WhatsApp</a></div></section></main>
 <footer><div class="in"><p>{t['stand']}</p><p>{t['quellen']}: <a href="https://www.immd.gov.hk/eng/marriage/Registration_of_a_Marriage.html">Immigration Department Hong Kong</a> · <a href="https://www.immd.gov.hk/eng/faq/marriage-registration.html">FAQ</a> · <a href="https://www.hcch.net/en/states/authorities/details3/?aid=633">Apostille Hong Kong</a> · {t['q2']}</p>
 <p>© 2026 Peter Knauf · c/o Luxfox Limited, Unit 1603, 16/F, The L. Plaza, 367–375 Queen's Road Central, Sheung Wan, Hong Kong · <a href="https://luxfox.net/impressum.html">{t['impr']}</a> · <a href="https://luxfox.net/datenschutz.html">{t['ds']}</a></p></div></footer></body></html>'''
 
-STAND = '2026-12-28'
+STAND = '2026-12-29'
 def baue():
     for l in PFAD:
         os.makedirs(PFAD[l], exist_ok=True)
